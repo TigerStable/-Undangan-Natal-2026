@@ -136,11 +136,12 @@ body {
 ============================================= */
 .app-container {
     width: 100%;
-    max-width: 480px;
+    max-width: 100%;
     height: 100vh;
+    height: 100dvh;
     background: url('https://images.unsplash.com/photo-1543589077-47d81606c1bf?auto=format&fit=crop&w=800&q=80') center/cover no-repeat;
     position: relative;
-    box-shadow: 0 0 35px rgba(0, 0, 0, 0.8);
+    box-shadow: none;
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -160,6 +161,7 @@ body {
     position: relative;
     width: 100%;
     height: calc(100vh - 75px);
+    height: calc(100dvh - 75px);
     z-index: 10;
 }
 
@@ -284,11 +286,11 @@ body {
 @media (max-width: 768px) {
     .app-container {
         max-width: 100%;
-        height: 100%;
+        height: 100dvh;
     }
 
     .content-area {
-        height: calc(100vh - 60px);
+        height: calc(100dvh - 60px);
     }
 
     .slide-section {
