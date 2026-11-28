@@ -23,7 +23,7 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(15, 23, 46, 0.95);
+    background-color: rgba(44, 15, 4, 0.95);
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -61,9 +61,9 @@
    ROOT VARIABLES (Original)
 ============================================= */
 :root {
-    --inv-bg: #0f172e;
+    --inv-bg: #2c0f04;
     --inv-base: #ffffff;
-    --inv-accent: #AB111D;
+    --inv-accent: #C04000;
     --inv-border: #F4D561;
     --font-base: 'Montserrat', sans-serif;
     --font-accent: 'Sisteron', serif;
@@ -93,7 +93,7 @@
 ============================================= */
 body {
     font-family: var(--font-base);
-    background-color: #040811;
+    background-color: #2c0f04;
     color: var(--inv-base);
     display: flex;
     justify-content: center;
@@ -151,7 +151,7 @@ body {
 .bg-overlay {
     position: absolute;
     inset: 0;
-    background: rgba(15, 23, 46, 0.85);
+    background: rgba(44, 15, 4, 0.85);
     z-index: 1;
 }
 
@@ -229,7 +229,7 @@ body {
    CARD STYLE (Original)
 ============================================= */
 .card {
-    background: rgba(19, 32, 60, 0.9);
+    background: rgba(44, 15, 4, 0.9);
     border: 1px solid var(--inv-border);
     border-radius: 16px;
     padding: 24px;
@@ -273,7 +273,7 @@ body {
     width: 45px;
     height: 45px;
     border-radius: 50%;
-    background: rgba(171, 17, 29, 0.85);
+    background: rgba(192, 64, 0, 0.85);
     border: 2px solid var(--inv-border);
     color: var(--inv-border);
     display: flex;
@@ -404,7 +404,7 @@ body {
     width: 100%;
     padding: 12px;
     border-radius: 8px;
-    background: #0a1324;
+    background: #1a0902;
     border: 1px solid var(--inv-border);
     color: #fff;
     font-family: inherit;
