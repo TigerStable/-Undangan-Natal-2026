@@ -183,16 +183,16 @@
                 <h2 class="animate__animated animate__fadeInDown"
                                     style="color: var(--inv-border); margin-bottom: 20px; font-family: var(--font-heading);">RSVP
                 <div class="card animate__animated animate__fadeInUp">
-                    <form onsubmit="event.preventDefault(); alert('Konfirmasi berhasil dikirim!');">
+                    <form action="https://formspree.io/f/mljnreny" method="POST">
                         <div class="form-group">
                             <label style="font-size: 0.8rem; color: var(--inv-border);">Nama Anda</label>
-                            <input type="text" class="form-control" placeholder="Ketik nama lengkap..." required>
+                            <input type="text" name="nama" class="form-control" placeholder="Ketik nama lengkap..." required>
                         </div>
                         <div class="form-group">
                             <label style="font-size: 0.8rem; color: var(--inv-border);">Konfirmasi</label>
-                            <select class="form-control" required>
-                                <option value="hadir">Akan Hadir</option>
-                                <option value="tidak_hadir">Maaf, Tidak Bisa Hadir</option>
+                            <select name="konfirmasi" class="form-control" required>
+                                <option value="Akan Hadir">Akan Hadir</option>
+                                <option value="Tidak Bisa Hadir">Maaf, Tidak Bisa Hadir</option>
                             </select>
                         </div>
                         <button type="submit" class="btn-submit">Kirim Konfirmasi</button>
