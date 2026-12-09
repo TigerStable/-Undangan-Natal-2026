@@ -23,20 +23,20 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(44, 15, 4, 0.95);
+    background-color: rgba(238, 224, 216, 0.95);
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     z-index: 9999;
-    color: #F4D561;
+    color: #6C041C;
     font-family: 'Last Christmas', cursive;
     backdrop-filter: blur(5px);
 }
 
 .loading-spinner {
-    border: 5px solid rgba(244, 213, 97, 0.2);
-    border-top: 5px solid #F4D561;
+    border: 5px solid rgba(108, 4, 28, 0.2);
+    border-top: 5px solid #6C041C;
     border-radius: 50%;
     width: 60px;
     height: 60px;
@@ -61,10 +61,10 @@
    ROOT VARIABLES (Original)
 ============================================= */
 :root {
-    --inv-bg: #2c0f04;
-    --inv-base: #ffffff;
-    --inv-accent: #C04000;
-    --inv-border: #F4D561;
+    --inv-bg: #EEE0D8;
+    --inv-base: #121212;
+    --inv-accent: #9A380A;
+    --inv-border: #6C041C;
     --font-base: 'Montserrat', sans-serif;
     --font-accent: 'Sisteron', serif;
     --font-heading: 'Sisteron', serif;
@@ -93,7 +93,7 @@
 ============================================= */
 body {
     font-family: var(--font-base);
-    background-color: #2c0f04;
+    background-color: #EEE0D8;
     color: var(--inv-base);
     display: flex;
     justify-content: center;
@@ -140,8 +140,9 @@ body {
     max-width: 100%;
     height: 100vh;
     height: 100dvh;
-    background: url('https://inveeyou.com/themes/be-the-light/bg.webp') center/cover no-repeat,
-                linear-gradient(135deg, #2c0f04 0%, #1a0902 50%, #2c0f04 100%);
+    background-color: #EEE0D8;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cg opacity='0.08'%3E%3Cpolygon points='100,10 120,60 170,60 130,90 145,140 100,110 55,140 70,90 30,60 80,60' fill='%236C041C'/%3E%3Cpolygon points='40,140 55,170 85,170 60,185 68,210 40,195 12,210 20,185 -5,170 25,170' fill='%239A380A'/%3E%3Cpolygon points='160,130 170,155 195,155 175,170 182,195 160,180 138,195 145,170 125,155 150,155' fill='%23737148'/%3E%3Ccircle cx='30' cy='30' r='4' fill='%236C041C'/%3E%3Ccircle cx='170' cy='25' r='3' fill='%239A380A'/%3E%3Ccircle cx='15' cy='100' r='3' fill='%23737148'/%3E%3Ccircle cx='185' cy='110' r='4' fill='%236C041C'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 200px 200px;
     position: relative;
     box-shadow: none;
     display: flex;
@@ -152,7 +153,7 @@ body {
 .bg-overlay {
     position: absolute;
     inset: 0;
-    background: rgba(44, 15, 4, 0.6);
+    background: rgba(238, 224, 216, 0.3);
     z-index: 1;
 }
 
@@ -216,9 +217,10 @@ body {
     width: 100%;
     max-width: 280px;
     border: 15px solid #5a3c1f;
-    border-radius: 5px;
+    border-radius: 50px;
     box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.8), 0 10px 20px rgba(0, 0, 0, 0.5);
     margin-top: 10px;
+    overflow: hidden;
 }
 
 .window-frame img {
@@ -230,7 +232,7 @@ body {
    CARD STYLE (Original)
 ============================================= */
 .card {
-    background: rgba(44, 15, 4, 0.9);
+    background: rgba(238, 224, 216, 0.9);
     border: 1px solid var(--inv-border);
     border-radius: 16px;
     padding: 24px;
@@ -405,9 +407,9 @@ body {
     width: 100%;
     padding: 12px;
     border-radius: 8px;
-    background: #1a0902;
+    background: rgba(238, 224, 216, 0.8);
     border: 1px solid var(--inv-border);
-    color: #fff;
+    color: var(--inv-base);
     font-family: inherit;
     margin-top: 5px;
 }

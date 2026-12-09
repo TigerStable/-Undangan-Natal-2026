@@ -8,18 +8,17 @@ if (guest) {
 // --- AUDIO PLAYER ---
 const audio = document.getElementById('bgMusic');
 const audioBtn = document.getElementById('audioBtn');
-const muteBtn = document.getElementById('muteBtn');
 let isPlaying = false;
 
 function toggleMusic() {
     if (isPlaying) {
         audio.pause();
         audioBtn.innerHTML = '<i class="fa-solid fa-play"></i>';
-        muteBtn.style.background = "rgba(171, 17, 29, 0.85)";
+        audioBtn.style.background = "rgba(171, 17, 29, 0.85)";
     } else {
         audio.play();
         audioBtn.innerHTML = '<i class="fa-solid fa-compact-disc fa-spin"></i>';
-        muteBtn.style.background = "rgba(0,0,0,0.5)";
+        audioBtn.style.background = "rgba(0,0,0,0.5)";
     }
     isPlaying = !isPlaying;
 }
@@ -51,7 +50,7 @@ for (let i = 0; i < 25; i++) {
 /* =========================================
    FITUR BARU 1: SWIPE & CAROUSEL LAYAR
 ========================================= */
-const slideIds = ['slide-opening', 'slide-event', 'slide-countdown', 'slide-maps', 'slide-gallery', 'slide-rsvp'];
+const slideIds = ['slide-opening', 'slide-event', 'slide-maps', 'slide-gallery', 'slide-rsvp'];
 const navItems = document.querySelectorAll('.nav-item');
 
 function switchSlide(targetId, navElement) {
