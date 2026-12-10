@@ -296,7 +296,7 @@ window.addEventListener('load', () => {
     }
 });
 
-// ===== RSVP FORM HANDLER =====
+// ===== RSVP FORM HANDLER (Web3Forms) =====
 document.addEventListener('DOMContentLoaded', () => {
     const rsvpForm = document.getElementById('rsvpForm');
     if (!rsvpForm) return;
@@ -317,31 +317,35 @@ document.addEventListener('DOMContentLoaded', () => {
             const formData = new FormData(rsvpForm);
             const data = Object.fromEntries(formData);
             
-            const response = await fetch('https://formsubmit.co/ajax/rafaelpanjiatan@gmail.com', {
+            const response = await fetch('https://api.web3forms.com/submit', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                     'Accept': 'application/json'
                 },
                 body: JSON.stringify({
-                    ...data,
-                    _subject: 'RSVP Natal RNHKBP Jeruju 2026',
-                    _template: 'box'
+                    access_key: 'ee52eeb3-b22e-456e-a2c1-dc106a8cb87f',
+                    subject: 'RSVP Natal RNHKBP Jeruju 2026 - ' + data.nama,
+                    from_name: 'Undangan Natal',
+                    ...data
                 })
             });
             
-            if (response.ok) {
+            const result = await response.json();
+            
+            if (result.success) {
                 formMessage.textContent = '✅ Terima kasih! Konfirmasi Anda telah dikirim.';
                 formMessage.style.color = '#28a745';
                 formMessage.style.display = 'block';
                 rsvpForm.reset();
             } else {
-                throw new Error('Gagal mengirim');
+                throw new Error(result.message || 'Gagal mengirim');
             }
         } catch (error) {
             formMessage.textContent = '❌ Gagal mengirim. Silakan coba lagi atau hubungi panitia.';
             formMessage.style.color = '#dc3545';
             formMessage.style.display = 'block';
+            console.error('Form error:', error);
         } finally {
             submitBtn.textContent = originalText;
             submitBtn.disabled = false;
