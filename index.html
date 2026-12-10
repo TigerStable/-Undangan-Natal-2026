@@ -170,21 +170,20 @@
             <div id="slide-rsvp" class="slide-section">
                 <div class="header-frame animate__animated animate__fadeInDown">RSVP</div>
                 <div class="card animate__animated animate__fadeInUp">
-                    <form action="https://formsubmit.co/rafaelpanjiatan@gmail.com" method="POST">
-                        <input type="hidden" name="_subject" value="RSVP Natal RNHKBP Jeruju 2026">
-                        <input type="hidden" name="_captcha" value="false">
+                    <form id="rsvpForm">
                         <div class="form-group">
                             <label style="font-size: 0.8rem; color: var(--inv-border);">Nama Anda</label>
-                            <input type="text" name="nama" class="form-control" placeholder="Ketik nama lengkap..." required>
+                            <input type="text" id="namaInput" name="nama" class="form-control" placeholder="Ketik nama lengkap..." required>
                         </div>
                         <div class="form-group">
                             <label style="font-size: 0.8rem; color: var(--inv-border);">Konfirmasi</label>
-                            <select name="konfirmasi" class="form-control" required>
+                            <select id="konfirmasiInput" name="konfirmasi" class="form-control" required>
                                 <option value="Akan Hadir">Akan Hadir</option>
                                 <option value="Tidak Bisa Hadir">Maaf, Tidak Bisa Hadir</option>
                             </select>
                         </div>
-                        <button type="submit" class="btn-submit">Kirim Konfirmasi</button>
+                        <button type="submit" class="btn-submit" id="submitBtn">Kirim Konfirmasi</button>
+                        <div id="formMessage" style="margin-top: 10px; font-size: 0.85rem; display: none;"></div>
                     </form>
                 </div>
             </div>
