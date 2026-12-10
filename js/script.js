@@ -23,6 +23,31 @@ function toggleMusic() {
     isPlaying = !isPlaying;
 }
 
+// Auto-play music on load (with fallback for first interaction)
+function attemptAutoPlay() {
+    audio.play().then(() => {
+        isPlaying = true;
+        audioBtn.innerHTML = '<i class="fa-solid fa-compact-disc fa-spin"></i>';
+        audioBtn.style.background = "rgba(0,0,0,0.5)";
+    }).catch(() => {
+        // Browser blocked autoplay, wait for first interaction
+        const playOnInteraction = () => {
+            audio.play().then(() => {
+                isPlaying = true;
+                audioBtn.innerHTML = '<i class="fa-solid fa-compact-disc fa-spin"></i>';
+                audioBtn.style.background = "rgba(0,0,0,0.5)";
+            });
+            document.removeEventListener('click', playOnInteraction);
+            document.removeEventListener('touchstart', playOnInteraction);
+        };
+        document.addEventListener('click', playOnInteraction, { once: true });
+        document.addEventListener('touchstart', playOnInteraction, { once: true });
+    });
+}
+
+// Attempt autoplay when page loads
+window.addEventListener('load', attemptAutoPlay);
+
 // --- COUNTDOWN TIMER ---
 const targetDate = new Date('2026-12-19T18:00:00').getTime();
 setInterval(() => {
