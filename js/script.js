@@ -306,10 +306,10 @@ document.addEventListener('DOMContentLoaded', () => {
         
         const submitBtn = document.getElementById('submitBtn');
         const formMessage = document.getElementById('formMessage');
-        const originalText = submitBtn.textContent;
+        const originalText = submitBtn.innerHTML;
         
-        // Show loading state
-        submitBtn.textContent = 'Mengirim...';
+        // Show loading state with spinner
+        submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Mengirim...';
         submitBtn.disabled = true;
         formMessage.style.display = 'none';
         
@@ -332,21 +332,43 @@ document.addEventListener('DOMContentLoaded', () => {
             const result = await response.json();
             
             if (result.success === "true" || result.success === true) {
-                formMessage.textContent = '✅ Terima kasih! Konfirmasi Anda telah dikirim.';
+                // Show success message with checkmark
+                submitBtn.innerHTML = '<i class="fa-solid fa-check"></i> Terkirim';
+                formMessage.innerHTML = '<i class="fa-solid fa-circle-check" style="color: #28a745; font-size: 1.5rem;"></i><br><strong style="color: #28a745;">Terima kasih!</strong><br>Konfirmasi Anda telah dikirim.';
                 formMessage.style.color = '#28a745';
+                formMessage.style.textAlign = 'center';
+                formMessage.style.padding = '15px';
+                formMessage.style.background = 'rgba(40, 167, 69, 0.1)';
+                formMessage.style.borderRadius = '8px';
                 formMessage.style.display = 'block';
                 rsvpForm.reset();
+                
+                // Reset button after 3 seconds
+                setTimeout(() => {
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                    formMessage.style.display = 'none';
+                }, 3000);
             } else {
                 throw new Error(result.message || 'Gagal mengirim');
             }
         } catch (error) {
-            formMessage.textContent = '❌ Gagal mengirim. Silakan coba lagi atau hubungi panitia.';
+            submitBtn.innerHTML = '<i class="fa-solid fa-xmark"></i> Gagal';
+            formMessage.innerHTML = '<i class="fa-solid fa-circle-exclamation" style="color: #dc3545; font-size: 1.5rem;"></i><br><strong style="color: #dc3545;">Gagal mengirim</strong><br>Silakan coba lagi atau hubungi panitia.';
             formMessage.style.color = '#dc3545';
+            formMessage.style.textAlign = 'center';
+            formMessage.style.padding = '15px';
+            formMessage.style.background = 'rgba(220, 53, 69, 0.1)';
+            formMessage.style.borderRadius = '8px';
             formMessage.style.display = 'block';
             console.error('Form error:', error);
-        } finally {
-            submitBtn.textContent = originalText;
-            submitBtn.disabled = false;
+            
+            // Reset button after 3 seconds
+            setTimeout(() => {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+                formMessage.style.display = 'none';
+            }, 3000);
         }
     });
 });
