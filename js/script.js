@@ -296,7 +296,7 @@ window.addEventListener('load', () => {
     }
 });
 
-// ===== RSVP FORM HANDLER (Web3Forms) =====
+// ===== RSVP FORM HANDLER (FormSubmit.co) =====
 document.addEventListener('DOMContentLoaded', () => {
     const rsvpForm = document.getElementById('rsvpForm');
     if (!rsvpForm) return;
@@ -317,23 +317,21 @@ document.addEventListener('DOMContentLoaded', () => {
             const formData = new FormData(rsvpForm);
             const data = Object.fromEntries(formData);
             
-            const response = await fetch('https://api.web3forms.com/submit', {
+            const response = await fetch('https://formsubmit.co/ajax/rafaelpanjiatan@gmail.com', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                     'Accept': 'application/json'
                 },
                 body: JSON.stringify({
-                    access_key: 'ee52eeb3-b22e-456e-a2c1-dc106a8cb87f',
-                    subject: 'RSVP Natal RNHKBP Jeruju 2026 - ' + data.nama,
-                    from_name: 'Undangan Natal',
-                    ...data
+                    ...data,
+                    _subject: 'RSVP Natal RNHKBP Jeruju 2026 - ' + data.nama
                 })
             });
             
             const result = await response.json();
             
-            if (result.success) {
+            if (result.success === "true" || result.success === true) {
                 formMessage.textContent = '✅ Terima kasih! Konfirmasi Anda telah dikirim.';
                 formMessage.style.color = '#28a745';
                 formMessage.style.display = 'block';
