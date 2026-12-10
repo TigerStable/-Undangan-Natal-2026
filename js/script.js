@@ -296,7 +296,7 @@ window.addEventListener('load', () => {
     }
 });
 
-// ===== RSVP FORM HANDLER (FormSubmit.co) =====
+// ===== RSVP FORM HANDLER (Web3Forms) =====
 document.addEventListener('DOMContentLoaded', () => {
     const rsvpForm = document.getElementById('rsvpForm');
     if (!rsvpForm) return;
@@ -317,21 +317,23 @@ document.addEventListener('DOMContentLoaded', () => {
             const formData = new FormData(rsvpForm);
             const data = Object.fromEntries(formData);
             
-            const response = await fetch('https://formsubmit.co/ajax/rafaelpanjiatan@gmail.com', {
+            const response = await fetch('https://api.web3forms.com/submit', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                     'Accept': 'application/json'
                 },
                 body: JSON.stringify({
-                    ...data,
-                    _subject: 'RSVP Natal RNHKBP Jeruju 2026 - ' + data.nama
+                    access_key: 'ee52eeb3-b22e-456e-a2c1-dc106a8cb87f',
+                    subject: 'RSVP Natal RNHKBP Jeruju 2026 - ' + data.nama,
+                    from_name: 'Undangan Natal',
+                    ...data
                 })
             });
             
             const result = await response.json();
             
-            if (result.success === "true" || result.success === true) {
+            if (result.success) {
                 // Show success message with checkmark
                 submitBtn.innerHTML = '<i class="fa-solid fa-check"></i> Terkirim';
                 formMessage.innerHTML = '<i class="fa-solid fa-circle-check" style="color: #28a745; font-size: 1.5rem;"></i><br><strong style="color: #28a745;">Terima kasih!</strong><br>Konfirmasi Anda telah dikirim.';
