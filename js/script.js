@@ -296,7 +296,7 @@ window.addEventListener('load', () => {
     }
 });
 
-// ===== RSVP FORM HANDLER (Web3Forms) =====
+// ===== RSVP FORM HANDLER (FormSubmit.co) =====
 document.addEventListener('DOMContentLoaded', () => {
     const rsvpForm = document.getElementById('rsvpForm');
     if (!rsvpForm) return;
@@ -306,10 +306,10 @@ document.addEventListener('DOMContentLoaded', () => {
         
         const submitBtn = document.getElementById('submitBtn');
         const formMessage = document.getElementById('formMessage');
-        const originalText = submitBtn.textContent;
+        const originalText = submitBtn.innerHTML;
         
-        // Show loading state
-        submitBtn.textContent = 'Mengirim...';
+        // Show loading state with spinner
+        submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Mengirim...';
         submitBtn.disabled = true;
         formMessage.style.display = 'none';
         
@@ -317,38 +317,58 @@ document.addEventListener('DOMContentLoaded', () => {
             const formData = new FormData(rsvpForm);
             const data = Object.fromEntries(formData);
             
-            const response = await fetch('https://api.web3forms.com/submit', {
+            const response = await fetch('https://formsubmit.co/ajax/rafaelpanjiatan@gmail.com', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
                     'Accept': 'application/json'
                 },
                 body: JSON.stringify({
-                    access_key: 'ee52eeb3-b22e-456e-a2c1-dc106a8cb87f',
-                    subject: 'RSVP Natal RNHKBP Jeruju 2026 - ' + data.nama,
-                    from_name: 'Undangan Natal',
-                    ...data
+                    ...data,
+                    _subject: 'RSVP Natal RNHKBP Jeruju 2026 - ' + data.nama
                 })
             });
             
             const result = await response.json();
             
-            if (result.success) {
-                formMessage.textContent = '✅ Terima kasih! Konfirmasi Anda telah dikirim.';
+            if (result.success === "true" || result.success === true) {
+                // Show success message with checkmark
+                submitBtn.innerHTML = '<i class="fa-solid fa-check"></i> Terkirim';
+                formMessage.innerHTML = '<i class="fa-solid fa-circle-check" style="color: #28a745; font-size: 1.5rem;"></i><br><strong style="color: #28a745;">Terima kasih!</strong><br>Konfirmasi Anda telah dikirim.';
                 formMessage.style.color = '#28a745';
+                formMessage.style.textAlign = 'center';
+                formMessage.style.padding = '15px';
+                formMessage.style.background = 'rgba(40, 167, 69, 0.1)';
+                formMessage.style.borderRadius = '8px';
                 formMessage.style.display = 'block';
                 rsvpForm.reset();
+                
+                // Reset button after 3 seconds
+                setTimeout(() => {
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                    formMessage.style.display = 'none';
+                }, 3000);
             } else {
                 throw new Error(result.message || 'Gagal mengirim');
             }
         } catch (error) {
-            formMessage.textContent = '❌ Gagal mengirim. Silakan coba lagi atau hubungi panitia.';
+            submitBtn.innerHTML = '<i class="fa-solid fa-xmark"></i> Gagal';
+            formMessage.innerHTML = '<i class="fa-solid fa-circle-exclamation" style="color: #dc3545; font-size: 1.5rem;"></i><br><strong style="color: #dc3545;">Gagal mengirim</strong><br>Silakan coba lagi atau hubungi panitia.';
             formMessage.style.color = '#dc3545';
+            formMessage.style.textAlign = 'center';
+            formMessage.style.padding = '15px';
+            formMessage.style.background = 'rgba(220, 53, 69, 0.1)';
+            formMessage.style.borderRadius = '8px';
             formMessage.style.display = 'block';
             console.error('Form error:', error);
-        } finally {
-            submitBtn.textContent = originalText;
-            submitBtn.disabled = false;
+            
+            // Reset button after 3 seconds
+            setTimeout(() => {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+                formMessage.style.display = 'none';
+            }, 3000);
         }
     });
 });
