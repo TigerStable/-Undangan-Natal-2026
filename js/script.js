@@ -295,3 +295,56 @@ window.addEventListener('load', () => {
         loadingOverlay.style.display = 'none';
     }
 });
+
+// ===== RSVP FORM HANDLER =====
+document.addEventListener('DOMContentLoaded', () => {
+    const rsvpForm = document.getElementById('rsvpForm');
+    if (!rsvpForm) return;
+
+    rsvpForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const submitBtn = document.getElementById('submitBtn');
+        const formMessage = document.getElementById('formMessage');
+        const originalText = submitBtn.textContent;
+        
+        // Show loading state
+        submitBtn.textContent = 'Mengirim...';
+        submitBtn.disabled = true;
+        formMessage.style.display = 'none';
+        
+        try {
+            const formData = new FormData(rsvpForm);
+            const data = Object.fromEntries(formData);
+            
+            const response = await fetch('https://formsubmit.co/ajax/rafaelpanjiatan@gmail.com', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    ...data,
+                    _subject: 'RSVP Natal RNHKBP Jeruju 2026',
+                    _template: 'box'
+                })
+            });
+            
+            if (response.ok) {
+                formMessage.textContent = '✅ Terima kasih! Konfirmasi Anda telah dikirim.';
+                formMessage.style.color = '#28a745';
+                formMessage.style.display = 'block';
+                rsvpForm.reset();
+            } else {
+                throw new Error('Gagal mengirim');
+            }
+        } catch (error) {
+            formMessage.textContent = '❌ Gagal mengirim. Silakan coba lagi atau hubungi panitia.';
+            formMessage.style.color = '#dc3545';
+            formMessage.style.display = 'block';
+        } finally {
+            submitBtn.textContent = originalText;
+            submitBtn.disabled = false;
+        }
+    });
+});
